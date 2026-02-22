@@ -1,0 +1,121 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>AI Scam Shield</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <link rel="stylesheet" href="styles.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <span class="logo">🛡 AI Scam Shield</span>
+      <span class="subtitle">Next-gen AI-powered scam & fraud detection dashboard</span>
+    </header>
+    <div class="dashboard">
+      <div class="stat-card">
+        <span class="stat-label">Total Checks</span>
+        <span class="stat-value" id="stat-total">0</span>
+      </div>
+      <div class="stat-card safe">
+        <span class="stat-label">Safe</span>
+        <span class="stat-value" id="stat-safe">0</span>
+      </div>
+      <div class="stat-card medium">
+        <span class="stat-label">Medium Risk</span>
+        <span class="stat-value" id="stat-medium">0</span>
+      </div>
+      <div class="stat-card high">
+        <span class="stat-label">High Risk</span>
+        <span class="stat-value" id="stat-high">0</span>
+      </div>
+      <div class="stat-card" style="align-items:center;justify-content:center;">
+        <span class="stat-label" style="text-align:center;width:100%;">Master Risk Meter</span>
+        <div class="master-risk-meter" id="masterRiskMeter"></div>
+      </div>
+    </div>
+    <div class="modules">
+      <div class="module-card" id="voiceModule">
+        <h3>Voice Deepfake Detection</h3>
+        <label for="voiceFile">Upload .wav file</label>
+        <input type="file" id="voiceFile" accept=".wav,audio/wav" />
+        <button id="voiceCheckBtn">Analyze Voice</button>
+        <div id="voiceResult"></div>
+      </div>
+      <div class="module-card" id="videoModule">
+        <h3>Video Deepfake Detection</h3>
+        <label for="videoFile">Upload .mp4 file</label>
+        <input type="file" id="videoFile" accept=".mp4,video/mp4" />
+        <button id="videoCheckBtn">Analyze Video</button>
+        <div id="videoResult"></div>
+      </div>
+      <div class="module-card" id="phishingModule">
+        <h3>Phishing Link Detection</h3>
+        <label for="phishingUrl">Enter URL</label>
+        <input type="text" id="phishingUrl" placeholder="https://example.com" autocomplete="off" />
+        <button id="phishingCheckBtn">Check Link</button>
+        <div id="phishingResult"></div>
+      </div>
+      <div class="module-card" id="fraudModule">
+        <h3>Fraud Transaction Detection</h3>
+        <label for="amount">Amount</label>
+        <input type="number" id="amount" min="1" placeholder="Enter amount" />
+        <label for="receiverType">Receiver Type</label>
+        <select id="receiverType">
+          <option value="Friend">Friend</option>
+          <option value="Business">Business</option>
+          <option value="Unknown">Unknown</option>
+        </select>
+        <label for="paymentMethod">Payment Method</label>
+        <select id="paymentMethod">
+          <option value="UPI">UPI</option>
+          <option value="Bank Transfer">Bank Transfer</option>
+          <option value="Crypto">Crypto</option>
+          <option value="Card">Card</option>
+        </select>
+        <button id="fraudCheckBtn">Check Transaction</button>
+        <div id="fraudResult"></div>
+      </div>
+    </div>
+    <div class="history-section">
+      <div class="history-header">
+        <h4>Scan History</h4>
+        <div class="history-actions">
+          <button id="exportBtn">Export CSV</button>
+          <button id="clearBtn">Clear History</button>
+          <button id="resetBtn">Reset Dashboard</button>
+        </div>
+      </div>
+      <div class="history-table-container">
+        <table class="history-table" id="historyTable">
+          <thead>
+            <tr>
+              <th>Type</th>
+              <th>Risk %</th>
+              <th>Status</th>
+              <th>Timestamp</th>
+            </tr>
+          </thead>
+          <tbody id="historyBody">
+            <!-- History rows -->
+          </tbody>
+        </table>
+      </div>
+      <div class="charts-row">
+        <div class="chart-card">
+          <h5>Risk Distribution</h5>
+          <canvas id="pieChart" width="180" height="180"></canvas>
+        </div>
+        <div class="chart-card">
+          <h5>Scan Type Frequency</h5>
+          <canvas id="barChart" width="220" height="180"></canvas>
+        </div>
+      </div>
+    </div>
+  </div>
+  <div class="popup" id="popup"></div>
+  <audio id="alertSound" src="https://cdn.pixabay.com/audio/2022/07/26/audio_124bfae7c7.mp3" preload="auto"></audio>
+  <script src="script.js"></script>
+</body>
+</html>
